@@ -75,9 +75,10 @@ def view_summary(records):
     for subject, info in records.items():
         pct = (info["attended"] / info["total"]) * 100
         status = "Eligible (75%+)" if pct >= 75 else "Shortage (<75%)"
+        badge = " [90%+ Badge]" if pct > 90 else ""
         print(
             f"{subject}: Attendance {info['attended']}/{info['total']} "
-            f"({pct:.1f}% - {status}) | Marks: {info['marks']:.1f}%"
+            f"({pct:.1f}% - {status}){badge} | Marks: {info['marks']:.1f}%"
         )
     print("------------------------\n")
 
